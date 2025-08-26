@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock title %}
+
+{% block body %}
+<div class="container">
+    <!-- Centered Image Section -->
+    <div class="row justify-content-center my-5">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="text-center">
+                <img src="/static/img/9.avif" 
+                     class="img-fluid rounded shadow-lg" 
+                     alt="Contact Us Image"
+                     style="max-width: 100%; height: auto;">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Content Section -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="text-center">
+                <h1 class="display-4 mb-4 text-primary">Contact Us</h1>
+                <p class="lead mb-4">We'd love to hear from you. Get in touch with us today!</p>
+                
+                <!-- Messages Display -->
+                {% if messages %}
+                    <div class="row justify-content-center mb-4">
+                        <div class="col-md-8">
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-triangle{% else %}info-circle{% endif %} me-2"></i>
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+                
+                <!-- Contact Information -->
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                            <h5>Address</h5>
+                            <p class="text-muted">123 Builder Street<br>Construction City, BC 12345</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="contact-item">
+                            <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                            <h5>Phone</h5>
+                            <p class="text-muted">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                            <h5>Email</h5>
+                            <p class="text-muted">info@rajathbuilders.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-md-8">
+                        <div class="card shadow">
+                            <div class="card-body p-4">
+                                <h3 class="card-title text-center mb-4">Send us a Message</h3>
+                                <form method="post" action="{% url 'contact' %}" class="contact-form" dir="ltr">
+                                    {% csrf_token %}
+                                    <!-- Name Fields Row - Properly Ordered -->
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-sm-6 order-sm-1">
+                                            <label for="firstName" class="form-label fw-semibold text-start d-block">
+                                                First Name <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="text" 
+                                                   class="form-control form-control-lg" 
+                                                   id="firstName" 
+                                                   name="firstName"
+                                                   placeholder="Enter your first name"
+                                                   required>
+                                        </div>
+                                        <div class="col-sm-6 order-sm-2">
+                                            <label for="lastName" class="form-label fw-semibold text-start d-block">
+                                                Last Name <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="text" 
+                                                   class="form-control form-control-lg" 
+                                                   id="lastName" 
+                                                   name="lastName"
+                                                   placeholder="Enter your last name"
+                                                   required>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Contact Information Row -->
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-sm-6">
+                                            <label for="email" class="form-label fw-semibold text-start d-block">
+                                                Email Address <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="email" 
+                                                   class="form-control form-control-lg" 
+                                                   id="email" 
+                                                   name="email"
+                                                   placeholder="your.email@example.com"
+                                                   required>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label for="phone" class="form-label fw-semibold text-start d-block">
+                                                Phone Number
+                                            </label>
+                                            <input type="tel" 
+                                                   class="form-control form-control-lg" 
+                                                   id="phone" 
+                                                   name="phone"
+                                                   placeholder="+1 (555) 123-4567">
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Subject Field -->
+                                    <div class="mb-4">
+                                        <label for="subject" class="form-label fw-semibold text-start d-block">
+                                            Subject <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" 
+                                               class="form-control form-control-lg" 
+                                               id="subject" 
+                                               name="subject"
+                                               placeholder="What is this regarding?"
+                                               required>
+                                    </div>
+                                    
+                                    <!-- Message Field -->
+                                    <div class="mb-4">
+                                        <label for="message" class="form-label fw-semibold text-start d-block">
+                                            Message <span class="text-danger">*</span>
+                                        </label>
+                                        <textarea class="form-control form-control-lg" 
+                                                  id="message" 
+                                                  name="message"
+                                                  rows="6" 
+                                                  placeholder="Please describe your inquiry in detail..."
+                                                  required></textarea>
+                                    </div>
+                                    
+                                    <!-- Submit Button -->
+                                    <div class="text-center">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5 py-3">
+                                            <i class="fas fa-paper-plane me-2"></i>
+                                            Send Message
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom CSS for additional styling -->
+<style>
+    /* Ensure proper left-to-right direction */
+    .contact-form {
+        direction: ltr !important;
+        text-align: left !important;
+    }
+    
+    .contact-form .row {
+        direction: ltr !important;
+    }
+    
+    .contact-form .col-sm-6:first-child {
+        order: 1 !important;
+    }
+    
+    .contact-form .col-sm-6:last-child {
+        order: 2 !important;
+    }
+    
+    /* Form styling */
+    .form-label {
+        text-align: left !important;
+        direction: ltr !important;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    
+    .form-control {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 15px 18px;
+        font-size: 16px;
+        direction: ltr !important;
+        text-align: left !important;
+    }
+    
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .form-control::placeholder {
+        color: #6c757d;
+        opacity: 0.8;
+        direction: ltr !important;
+        text-align: left !important;
+    }
+    
+    /* Contact items styling */
+    .contact-item {
+        padding: 20px;
+        transition: transform 0.3s ease;
+        text-align: center;
+    }
+    
+    .contact-item:hover {
+        transform: translateY(-5px);
+    }
+    
+    /* Card styling */
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Button styling */
+    .btn-primary {
+        border-radius: 25px;
+        padding: 15px 35px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .contact-form .col-sm-6 {
+            margin-bottom: 1rem;
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            font-size: 14px;
+        }
+    }
+    
+    /* Ensure proper field ordering on all screen sizes */
+    @media (min-width: 576px) {
+        .order-sm-1 {
+            order: 1 !important;
+        }
+        
+        .order-sm-2 {
+            order: 2 !important;
+        }
+    }
+</style>
+{% endblock body %}
